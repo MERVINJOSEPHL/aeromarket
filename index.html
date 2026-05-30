@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AeroMarket | The Premium Shopping Experience</title>
+  <meta name="description" content="Shop the latest in electronics, home essentials, designer fashion, and books. Enjoy premium delivery and high-quality curated items.">
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- CDNs for Icons & Animations -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+  <!-- Sticky Header -->
+  <header>
+    <div class="header-container">
+      <a href="#" class="logo" id="logo-btn">
+        <i data-lucide="shopping-bag"></i> Aero<span>Market</span>
+      </a>
+      
+      <!-- Search Component -->
+      <div class="search-wrapper">
+        <div class="search-bar">
+          <i data-lucide="search"></i>
+          <input type="text" id="search-input" placeholder="Search for premium products, brands, or categories..." autocomplete="off">
+          <button id="clear-search-btn" style="display: none; color: var(--text-muted);"><i data-lucide="x"></i></button>
+        </div>
+        <div class="suggestions-box" id="suggestions-box">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+      
+      <!-- Nav Actions -->
+      <div class="nav-actions">
+        <!-- Theme Toggle -->
+        <button class="theme-toggle" id="theme-toggle-btn" title="Toggle Light/Dark Mode">
+          <i data-lucide="moon" id="theme-icon"></i>
+        </button>
+        
+        <!-- Order History Shortcut -->
+        <button class="orders-btn" id="orders-toggle-btn" title="View Order History">
+          <i data-lucide="package"></i>
+        </button>
+        
+        <!-- Cart Toggle -->
+        <button class="cart-btn" id="cart-toggle-btn" title="View Cart">
+          <i data-lucide="shopping-cart"></i>
+          <span class="cart-badge" id="cart-badge-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main View Grid -->
+  <main>
+    
+    <!-- Hero Banner Wrapper -->
+    <div class="hero-wrapper">
+      <div class="hero-slider">
+        <!-- Slide 1 -->
+        <div class="hero-slide active" data-slide="0">
+          <div class="hero-content">
+            <span class="hero-tag">New Release</span>
+            <h2 class="hero-title">Experience Pure Sound</h2>
+            <p class="hero-desc">The AeroSound Max ANC Headphones delivers world-class acoustics with customized hybrid active noise cancellation.</p>
+            <button class="hero-btn buy-now-btn" data-product-id="1">Shop Now</button>
+          </div>
+          <div class="hero-image-side">
+            <img src="assets/headphones.png" alt="AeroSound Max">
+          </div>
+        </div>
+        
+        <!-- Slide 2 -->
+        <div class="hero-slide" data-slide="1">
+          <div class="hero-content">
+            <span class="hero-tag">Limited Edition</span>
+            <h2 class="hero-title">Elevate Your Workspace</h2>
+            <p class="hero-desc">Get the KeyChronicle Custom 75% Mechanical Keyboard. Silky smooth pre-lubed linear red switches and retro keycaps.</p>
+            <button class="hero-btn buy-now-btn" data-product-id="3">Explore Custom Keys</button>
+          </div>
+          <div class="hero-image-side">
+            <img src="assets/keyboard.png" alt="KeyChronicle Keyboard">
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="hero-slide" data-slide="2">
+          <div class="hero-content">
+            <span class="hero-tag">Fitness Essential</span>
+            <h2 class="hero-title">Track Your Motion</h2>
+            <p class="hero-desc">Meet the NovaFit Active Smartwatch. 10-day battery life, 50m water resistance, and crisp AMOLED watch face.</p>
+            <button class="hero-btn buy-now-btn" data-product-id="2">Learn More</button>
+          </div>
+          <div class="hero-image-side">
+            <img src="assets/smartwatch.png" alt="NovaFit Smartwatch">
+          </div>
+        </div>
+
+        <!-- Navigation Dots -->
+        <div class="hero-nav" id="hero-nav-indicators">
+          <span class="hero-indicator active" data-slide-to="0"></span>
+          <span class="hero-indicator" data-slide-to="1"></span>
+          <span class="hero-indicator" data-slide-to="2"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar Filters -->
+    <aside class="sidebar">
+      <!-- Categories Filter -->
+      <div class="filter-card">
+        <h3 class="filter-title">Categories</h3>
+        <nav class="category-list" id="category-filter-list">
+          <!-- Populated by JS -->
+        </nav>
+      </div>
+
+      <!-- Rating Filter -->
+      <div class="filter-card">
+        <h3 class="filter-title">Customer Review</h3>
+        <div class="rating-filter">
+          <div class="rating-star-row" data-rating-filter="4">
+            <span class="rating-stars">
+              <i data-lucide="star" fill="currentColor"></i>
+              <i data-lucide="star" fill="currentColor"></i>
+              <i data-lucide="star" fill="currentColor"></i>
+              <i data-lucide="star" fill="currentColor"></i>
+              <i data-lucide="star"></i>
+            </span>
+            <span>& Up</span>
+          </div>
+          <div class="rating-star-row" data-rating-filter="3">
+            <span class="rating-stars">
+              <i data-lucide="star" fill="currentColor"></i>
+              <i data-lucide="star" fill="currentColor"></i>
+              <i data-lucide="star" fill="currentColor"></i>
+              <i data-lucide="star"></i>
+              <i data-lucide="star"></i>
+            </span>
+            <span>& Up</span>
+          </div>
+          <div class="rating-star-row" data-rating-filter="0" id="reset-rating-filter" style="display: none; font-weight: 600; color: var(--accent); margin-top: 0.5rem;">
+            Clear Rating Filter
+          </div>
+        </div>
+      </div>
+
+      <!-- Promo banner card -->
+      <div class="filter-card" style="background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%); color: #fff;">
+        <h4 style="font-size: 1.2rem; margin-bottom: 0.5rem; font-family: 'Outfit';">Special Coupon</h4>
+        <p style="font-size: 0.85rem; opacity: 0.9; margin-bottom: 1rem; line-height: 1.4;">Use coupon code <strong>AMAZON20</strong> during checkout to save 20% flat on all items in your cart.</p>
+        <div style="font-size: 0.75rem; border: 1px dashed rgba(255,255,255,0.5); padding: 0.5rem; text-align: center; border-radius: var(--radius-sm); font-weight: 700; background: rgba(0,0,0,0.1);">
+          Code: AMAZON20
+        </div>
+      </div>
+    </aside>
+
+    <!-- Catalog Section -->
+    <section class="catalog-section">
+      <!-- Toolbar -->
+      <div class="catalog-header">
+        <div class="results-count" id="results-count-text">
+          Showing <strong>0</strong> products
+        </div>
+        
+        <div class="sort-wrapper">
+          <label for="sort-select">Sort by:</label>
+          <select id="sort-select">
+            <option value="featured">Featured</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="rating">Avg. Customer Review</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="product-grid" id="product-grid-container">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Slide-out Cart Drawer -->
+  <div class="cart-overlay" id="cart-drawer-overlay">
+    <div class="cart-drawer">
+      <div class="cart-header">
+        <h3>Shopping Cart</h3>
+        <button class="close-btn" id="cart-close-btn" aria-label="Close Cart">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      
+      <!-- Cart Items list -->
+      <div class="cart-items-container" id="cart-items-list">
+        <!-- Populated dynamically -->
+      </div>
+      
+      <!-- Cart Summary Footer -->
+      <div class="cart-footer">
+        <!-- Promo code input -->
+        <div class="promo-container">
+          <div class="promo-wrapper">
+            <input type="text" id="promo-input" placeholder="Promo / Gift Code (e.g. AMAZON20)">
+            <button class="promo-apply-btn" id="promo-apply-btn">Apply</button>
+          </div>
+          <div id="promo-status-msg" style="margin-top: 0.25rem;"></div>
+        </div>
+        
+        <div class="cart-summary-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">$0.00</span>
+        </div>
+        <div class="cart-summary-row">
+          <span>Shipping</span>
+          <span id="cart-shipping">$0.00</span>
+        </div>
+        <div class="cart-summary-row" id="discount-summary-row" style="display: none; color: var(--success); font-weight: 600;">
+          <span>Discount (20% Code)</span>
+          <span id="cart-discount">-$0.00</span>
+        </div>
+        <div class="cart-summary-row">
+          <span>Est. Tax</span>
+          <span id="cart-tax">$0.00</span>
+        </div>
+        <div class="cart-summary-row total">
+          <span>Total</span>
+          <span id="cart-total-price">$0.00</span>
+        </div>
+        
+        <button class="checkout-btn" id="cart-checkout-btn">
+          <i data-lucide="credit-card"></i> Proceed to Checkout
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Detail Modal (Quick View) -->
+  <div class="modal-overlay" id="quickview-modal-overlay">
+    <div class="modal-content">
+      <button class="close-btn modal-close" id="quickview-close-btn"><i data-lucide="x"></i></button>
+      <div class="quickview-layout" id="quickview-content-body">
+        <!-- Loaded dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Wizard Modal -->
+  <div class="modal-overlay" id="checkout-modal-overlay">
+    <div class="modal-content checkout-modal-content">
+      <button class="close-btn modal-close" id="checkout-close-btn"><i data-lucide="x"></i></button>
+      
+      <div class="checkout-wizard-header">
+        <h3 style="font-size: 1.4rem;">Checkout Securely</h3>
+        
+        <!-- Step Indicators -->
+        <div class="checkout-steps">
+          <div class="checkout-step-indicator active" data-step="1" id="step-indicator-1">1</div>
+          <div class="checkout-step-indicator" data-step="2" id="step-indicator-2">2</div>
+          <div class="checkout-step-indicator" data-step="3" id="step-indicator-3">3</div>
+        </div>
+      </div>
+      
+      <div class="checkout-wizard-body">
+        
+        <!-- Step 1: Shipping Address -->
+        <form class="checkout-step-panel active" data-step="1" id="checkout-form-step-1">
+          <h4 style="font-size: 1.1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">Shipping Details</h4>
+          <div class="form-group">
+            <label for="shipping-name">Full Name</label>
+            <input type="text" id="shipping-name" placeholder="John Doe" required>
+          </div>
+          <div class="form-group">
+            <label for="shipping-address">Address</label>
+            <input type="text" id="shipping-address" placeholder="123 Shopping Ave, Suite 101" required>
+          </div>
+          <div class="form-group-row">
+            <div class="form-group">
+              <label for="shipping-city">City</label>
+              <input type="text" id="shipping-city" placeholder="New York" required>
+            </div>
+            <div class="form-group">
+              <label for="shipping-zip">Zip / Postal Code</label>
+              <input type="text" id="shipping-zip" placeholder="10001" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="shipping-country">Country</label>
+            <select id="shipping-country" required>
+              <option value="US">United States</option>
+              <option value="CA">Canada</option>
+              <option value="GB">United Kingdom</option>
+            </select>
+          </div>
+        </form>
+        
+        <!-- Step 2: Payment Details -->
+        <form class="checkout-step-panel" data-step="2" id="checkout-form-step-2">
+          <h4 style="font-size: 1.1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">Payment Method</h4>
+          <div class="form-group">
+            <label for="payment-card-name">Name on Card</label>
+            <input type="text" id="payment-card-name" placeholder="John Doe" required>
+          </div>
+          <div class="form-group">
+            <label for="payment-card-number">Card Number</label>
+            <input type="text" id="payment-card-number" placeholder="4111 2222 3333 4444" pattern="^[0-9\s]{12,20}$" required>
+          </div>
+          <div class="form-group-row">
+            <div class="form-group">
+              <label for="payment-card-expiry">Expiry Date</label>
+              <input type="text" id="payment-card-expiry" placeholder="MM/YY" pattern="^(0[1-9]|1[0-2])\/([0-9]{2})$" required>
+            </div>
+            <div class="form-group">
+              <label for="payment-card-cvv">CVV</label>
+              <input type="password" id="payment-card-cvv" placeholder="123" pattern="^[0-9]{3,4}$" required>
+            </div>
+          </div>
+          
+          <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); padding: 1rem; border-radius: var(--radius-sm); margin-top: 1rem;">
+            <h5 style="font-size: 0.95rem; margin-bottom: 0.5rem;">Order Review</h5>
+            <div class="checkout-summary-list" id="checkout-review-items-list">
+              <!-- Populated by JS -->
+            </div>
+            <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 1rem; margin-top: 0.75rem;">
+              <span>Total to Pay:</span>
+              <span id="checkout-review-total-price">$0.00</span>
+            </div>
+          </div>
+        </form>
+        
+        <!-- Step 3: Success and Confirmation -->
+        <div class="checkout-step-panel" data-step="3" id="checkout-success-panel">
+          <div class="checkout-success-panel">
+            <div class="success-icon-wrapper">
+              <i data-lucide="check-circle-2"></i>
+            </div>
+            <h4 class="success-title">Order Confirmed!</h4>
+            <p class="success-desc">Thank you for your purchase. Your order has been securely processed and is preparing for dispatch.</p>
+            <div class="order-number" id="success-order-id">#AMZ-9988221</div>
+            <p style="font-size: 0.8rem; color: var(--text-muted);">A confirmation email and tracking number have been sent.</p>
+          </div>
+        </div>
+        
+      </div>
+      
+      <div class="checkout-wizard-footer" id="checkout-wizard-footer">
+        <button class="wizard-back-btn" id="wizard-back-btn">Back</button>
+        <button class="wizard-next-btn" id="wizard-next-btn">
+          Next Step <i data-lucide="arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order History List Modal -->
+  <div class="modal-overlay" id="orders-modal-overlay">
+    <div class="modal-content" style="max-width: 700px;">
+      <div class="cart-header" style="border-bottom: 1px solid var(--border-color);">
+        <h3>Your Orders & History</h3>
+        <button class="close-btn" id="orders-close-btn" aria-label="Close Orders">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="orders-list" id="orders-history-list">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Toasts Notification Container -->
+  <div class="toast-container" id="toast-container">
+    <!-- Toasts injected dynamically -->
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-info">
+        <a href="#" class="footer-logo">
+          <i data-lucide="shopping-bag"></i> Aero<span>Market</span>
+        </a>
+        <p class="footer-desc">The premium digital shopping companion. Experience high fidelity online retail, handpicked products, and lightning-fast logistics.</p>
+      </div>
+      <div class="footer-column">
+        <h4>Product Categories</h4>
+        <div class="footer-links">
+          <a href="#" class="footer-cat-link" data-cat="Electronics">Electronics</a>
+          <a href="#" class="footer-cat-link" data-cat="Fashion">Fashion & Apparel</a>
+          <a href="#" class="footer-cat-link" data-cat="Home">Home & Living</a>
+          <a href="#" class="footer-cat-link" data-cat="Books">Books & Media</a>
+        </div>
+      </div>
+      <div class="footer-column">
+        <h4>Customer Center</h4>
+        <div class="footer-links">
+          <a href="#" id="footer-orders-btn">Track Order</a>
+          <a href="#" id="footer-help-btn">Help & FAQ</a>
+          <a href="#">Shipping Rates</a>
+          <a href="#">Returns & Replacements</a>
+        </div>
+      </div>
+      <div class="footer-column">
+        <h4>Legal & Security</h4>
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Secure Checkout</a>
+          <a href="#">Cookies Settings</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>&copy; 2026 AeroMarket Inc. All rights reserved. Made with love for premium retail.</div>
+      <div style="display: flex; gap: 1rem;">
+        <i data-lucide="shield-check" style="width: 18px; height: 18px;"></i> SSL Encrypted Connection
+      </div>
+    </div>
+  </footer>
+
+  <!-- App scripts -->
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
